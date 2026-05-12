@@ -196,3 +196,30 @@ Runs automatically before `git push`:
 - [Health endpoints](docs/health-endpoints.mdx)
 - [Adding endpoints guide](docs/adding-endpoints.mdx)
 - [API reference (OpenAPI)](docs/api/)
+
+## Cursor Cloud specific instructions
+
+### Services
+
+| Service | Start command | Port | Notes |
+|---|---|---|---|
+| Vite dev server | `npm run dev` | 3000 | Only required service; includes API proxy plugins for sebuf routes, RSS, Polymarket, YouTube, GPS jam |
+
+No external services (Redis, Docker, etc.) are required for local development. The app runs fully with `npm run dev`; panels degrade gracefully when API keys are absent.
+
+### Key commands
+
+All standard commands are in `package.json` scripts and documented in the "How to Run" section above. Quick reference:
+
+- **Typecheck**: `npm run typecheck` (src) and `npm run typecheck:api` (API layer) — both must pass before push
+- **Lint**: `npm run lint` (Biome, warnings only — exit 0) and `npm run lint:md` (Markdown)
+- **Unit tests**: `npm run test:data` (2500+ tests, node:test runner, ~16s)
+- **Sidecar tests**: `npm run test:sidecar`
+- **E2E tests**: `npm run test:e2e` (requires Playwright chromium: `npx playwright install chromium`)
+
+### Gotchas
+
+- `npm install` triggers a `postinstall` that runs `cd blog-site && npm ci --prefer-offline`. If the blog-site lockfile is stale, this may fail; run `cd blog-site && npm install && cd ..` to regenerate it.
+- The pre-push hook (`.husky/pre-push`) runs typecheck, unit tests, esbuild bundle check, boundary lint, markdown lint, and more. Expect ~30s before push completes.
+- Chrome may need `--disable-dev-shm-usage --no-sandbox` flags in headless/container environments to avoid `ERR_INSUFFICIENT_RESOURCES` when loading the full dashboard (86 panels + MapLibre GL).
+- Variant is controlled by `VITE_VARIANT` env var; defaults to `full`. Other variants: `tech`, `finance`, `commodity`, `happy`.

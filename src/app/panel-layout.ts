@@ -271,6 +271,15 @@ export class PanelLayoutManager implements AppModule {
               <span class="variant-label">${t('header.commodity')}</span>
             </a>
             <span class="variant-divider"></span>
+            <a href="${vHref('realestate', 'https://realestate.worldmonitor.app')}"
+               class="variant-option ${SITE_VARIANT === 'realestate' ? 'active' : ''}"
+               data-variant="realestate"
+               ${vTarget('realestate')}
+               title="Real Estate${SITE_VARIANT === 'realestate' ? ` ${t('common.currentVariant')}` : ''}">
+              <span class="variant-icon">🏠</span>
+              <span class="variant-label">Real Estate</span>
+            </a>
+            <span class="variant-divider"></span>
             <a href="${vHref('happy', 'https://happy.worldmonitor.app')}"
                class="variant-option ${SITE_VARIANT === 'happy' ? 'active' : ''}"
                data-variant="happy"
@@ -336,6 +345,7 @@ export class PanelLayoutManager implements AppModule {
           { key: 'tech', icon: '💻', label: t('header.tech') },
           { key: 'finance', icon: '📈', label: t('header.finance') },
           { key: 'commodity', icon: '⛏️', label: t('header.commodity') },
+          { key: 'realestate', icon: '🏠', label: 'Real Estate' },
           { key: 'happy', icon: '☀️', label: 'Good News' },
         ];
         return variants.map(v =>
