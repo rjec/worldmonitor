@@ -1184,6 +1184,51 @@ const COMMODITY_FEEDS: Record<string, Feed[]> = {
   ],
 };
 
+const REALESTATE_FEEDS: Record<string, Feed[]> = {
+  housing: [
+    { name: 'Zillow Research', url: rss('https://news.google.com/rss/search?q=site:zillow.com+("housing+market"+OR+"home+prices"+OR+"home+values")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Redfin News', url: rss('https://news.google.com/rss/search?q=site:redfin.com+("housing+market"+OR+"home+prices"+OR+"real+estate")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Housing Wire', url: rss('https://www.housingwire.com/feed/') },
+    { name: 'Housing Market News', url: rss('https://news.google.com/rss/search?q=("housing+market"+OR+"home+prices"+OR+"housing+inventory"+OR+"home+sales")+when:1d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'NAR Research', url: rss('https://news.google.com/rss/search?q=("National+Association+of+Realtors"+OR+NAR)+(housing+OR+"home+sales")+when:7d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  mortgage: [
+    { name: 'Mortgage Rates', url: rss('https://news.google.com/rss/search?q=("mortgage+rates"+OR+"30-year+fixed"+OR+"15-year+fixed")+when:2d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Federal Reserve', url: rss('https://www.federalreserve.gov/feeds/press_all.xml') },
+    { name: 'Fed Rate Watch', url: rss('https://news.google.com/rss/search?q=("federal+funds+rate"+OR+"Fed+rate"+OR+"interest+rate+decision")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Mortgage News Daily', url: rss('https://news.google.com/rss/search?q=site:mortgagenewsdaily.com+when:3d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  commercial: [
+    { name: 'Commercial Observer', url: rss('https://news.google.com/rss/search?q=site:commercialobserver.com+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'GlobeSt', url: rss('https://news.google.com/rss/search?q=site:globest.com+("commercial+real+estate"+OR+CRE+OR+multifamily)+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Bisnow', url: rss('https://news.google.com/rss/search?q=site:bisnow.com+("commercial+real+estate"+OR+CRE)+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'CRE News', url: rss('https://news.google.com/rss/search?q=("commercial+real+estate"+OR+CRE+OR+multifamily+OR+"office+vacancy")+when:2d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  reits: [
+    { name: 'REIT News', url: rss('https://news.google.com/rss/search?q=(REIT+OR+"real+estate+investment+trust")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Nareit', url: rss('https://news.google.com/rss/search?q=site:reit.com+when:7d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Seeking Alpha REITs', url: rss('https://news.google.com/rss/search?q=site:seekingalpha.com+(REIT+OR+"real+estate")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  construction: [
+    { name: 'Construction News', url: rss('https://news.google.com/rss/search?q=("housing+starts"+OR+"building+permits"+OR+"new+construction")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Multi-Housing News', url: rss('https://news.google.com/rss/search?q=("multifamily+development"+OR+"apartment+construction")+when:7d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  economic: [
+    { name: 'Economic Data', url: rss('https://news.google.com/rss/search?q=(CPI+OR+inflation+OR+GDP+OR+"jobs+report"+OR+"consumer+confidence")+when:2d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Housing Data', url: rss('https://news.google.com/rss/search?q=("Case-Shiller"+OR+"FHFA+House+Price"+OR+"housing+affordability"+OR+"rent+prices")+when:7d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Labor Market', url: rss('https://news.google.com/rss/search?q=("jobs+report"+OR+"unemployment+rate"+OR+"nonfarm+payrolls")+when:3d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  proptech: [
+    { name: 'PropTech News', url: rss('https://news.google.com/rss/search?q=(proptech+OR+"property+technology"+OR+"real+estate+technology")+when:7d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+  markets: [
+    { name: 'CNBC', url: rss('https://www.cnbc.com/id/100003114/device/rss/rss.html') },
+    { name: 'Yahoo Finance', url: rss('https://finance.yahoo.com/rss/topstories') },
+    { name: 'MarketWatch', url: rss('https://news.google.com/rss/search?q=site:marketwatch.com+markets+when:1d&hl=en-US&gl=US&ceid=US:en') },
+    { name: 'Wall Street Journal RE', url: rss('https://news.google.com/rss/search?q=site:wsj.com+("real+estate"+OR+housing+OR+mortgage)+when:3d&hl=en-US&gl=US&ceid=US:en') },
+  ],
+};
+
 // Variant-aware exports
 export const FEEDS = SITE_VARIANT === 'tech'
   ? TECH_FEEDS
@@ -1193,7 +1238,9 @@ export const FEEDS = SITE_VARIANT === 'tech'
       ? HAPPY_FEEDS
       : SITE_VARIANT === 'commodity'
         ? COMMODITY_FEEDS
-        : FULL_FEEDS;
+        : SITE_VARIANT === 'realestate'
+          ? REALESTATE_FEEDS
+          : FULL_FEEDS;
 
 export const SOURCE_REGION_MAP: Record<string, { labelKey: string; feedKeys: string[] }> = {
   // Full (geopolitical) variant regions
@@ -1226,6 +1273,12 @@ export const SOURCE_REGION_MAP: Record<string, { labelKey: string; feedKeys: str
   dealsCorpFin: { labelKey: 'header.sourceRegionDeals', feedKeys: ['institutional', 'derivatives'] },
   finRegulation: { labelKey: 'header.sourceRegionFinRegulation', feedKeys: ['regulation'] },
   gulfMena: { labelKey: 'header.sourceRegionGulfMena', feedKeys: ['gccNews'] },
+
+  // Real Estate variant regions
+  housingMarket: { labelKey: 'header.sourceRegionHousing', feedKeys: ['housing', 'construction'] },
+  mortgageRates: { labelKey: 'header.sourceRegionMortgage', feedKeys: ['mortgage'] },
+  commercialRe: { labelKey: 'header.sourceRegionCommercialRE', feedKeys: ['commercial', 'reits'] },
+  reEconomic: { labelKey: 'header.sourceRegionEconomic', feedKeys: ['economic', 'proptech', 'markets'] },
 };
 
 export const INTEL_SOURCES: Feed[] = [
